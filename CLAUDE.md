@@ -66,7 +66,7 @@ The app is a single Qt Quick executable with almost all logic in QML:
 
 - `generatedSources/` — committed build artifacts (PNG icons rendered from the SVGs in `metadata/`, Play Store feature graphics). Regenerate with the `generatedSources` CMake target (needs `rsvg-convert` and ImageMagick); don't edit the PNGs by hand.
 - `packaging/flatpak/` — flatpak manifest template, configured by CMake into the build dir.
-- `docs/` — Jekyll-based GitHub Pages homepage; `docs/assets/webasm/` holds the deployed WebAssembly build (updated only via `publish-webasm.sh`).
+- `docs/` — Jekyll-based GitHub Pages homepage; `docs/assets/webasm/` holds the deployed WebAssembly build (updated only via `publish-webasm.sh`). The pages exist in English (`docs/index.markdown`, `docs/_pages/*.markdown`) and in the languages of the app (`docs/_pages/home/<code>.markdown`, `docs/_pages/<code>/`). After changing an English page, update its translations: `docs/_tools/check_website.py`, which `.github/workflows/website.yml` runs once a week, complains about outdated translations and broken links. If a change does not concern the translations, write `[translations ok]` into the commit message.
 
 ## Git conventions
 
