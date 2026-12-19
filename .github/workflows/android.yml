@@ -28,7 +28,8 @@ jobs:
     - name: Install Qt for Android arm64
       uses: jurplel/install-qt-action@v4
       with:
-        aqtversion: '==3.2.*'
+        # Older versions do not find Qt for Android, whose packages are under the host 'all_os'
+        aqtversion: '==3.3.*'
         cache: 'true'
         cache-key-prefix: 'install-qt-action-android'
         target: 'android'
@@ -43,7 +44,13 @@ jobs:
       uses: seanmiddleditch/gha-setup-ninja@v5
     - name: Remove Unwanted Software
       run: |
-        echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --uninstall "platforms;android-33-ext4" "platforms;android-33-ext5" "platforms;android-34-ext8"
+        # androiddeployqt uses the newest platform that it finds, but does not
+        # understand the names of beta versions such as "android-38.0-beta1".
+        # Remove everything except the platform that we want to use.
+        cd ${ANDROID_SDK_ROOT}/platforms
+        test -d android-36
+        find . -mindepth 1 -maxdepth 1 ! -name android-36 -exec rm -rf {} +
+        ls
     - name: Configure
       run: |
         export QT_HOST_PATH="$(readlink -f "$QT_ROOT_DIR/../gcc_64")"
