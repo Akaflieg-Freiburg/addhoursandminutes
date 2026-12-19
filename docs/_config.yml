@@ -14,6 +14,8 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 title: Add Times
+logo: "/assets/images/logo.svg"
+copyright_url: "https://akaflieg-freiburg.github.io/addhoursandminutes/"
 name: Stefan Kebekus
 email: Stefan Kebekus
 #description: >- # this means to ignore newlines until "baseurl:"
@@ -25,8 +27,8 @@ email: Stefan Kebekus
 #minimal_mistakes_skin: default
 #search: true
 
-baseurl: "addhoursandminutes" # the subpath of your site, e.g. /blog
-url: "https://akaflieg-freiburg.github.io/" # the base hostname & protocol for your site, e.g. http://example.com
+baseurl: "/addhoursandminutes" # the subpath of your site, e.g. /blog
+url: "https://akaflieg-freiburg.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 
 # Build settings
@@ -58,19 +60,12 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist
-  - jekyll-feed
   - jemoji
   - jekyll-include-cache
 
-footer:
-  links:
-    - label: "Privacy Policies"
-      url: "https://akaflieg-freiburg.github.io/addhoursandminutes/privacy"
-    - label: "Contact"
-      url: "https://akaflieg-freiburg.github.io/addhoursandminutes/contact"
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/Akaflieg-Freiburg/addhoursandminutes"
+# The site has no blog posts and therefore no feed
+atom_feed:
+  hide: true
 
 defaults:
   # _posts
@@ -90,7 +85,24 @@ defaults:
       type: pages
     values:
       layout: single
-      author_profile: true
+      author_profile: false
+  # Home page in languages other than English
+  - scope:
+      path: "_pages/home"
+      type: pages
+    values:
+      layout: splash
+      header:
+        overlay_image: /assets/images/teaser.jpg
+        overlay_filter: rgba(0, 0, 0, 0.5)
+        caption: "Photo by noor Younis on Unsplash"
+        actions:
+          - label: "Google Play"
+            url: "https://play.google.com/store/apps/details?id=de.akaflieg_freiburg.cavok.add_hours_and_minutes"
+          - label: "App Store"
+            url: "https://apps.apple.com/app/add-times/id6446039266"
+          - label: "Flathub"
+            url: "https://flathub.org/apps/details/de.akaflieg_freiburg.cavok.add_hours_and_minutes"
 
 category_archive:
   type: liquid
@@ -98,5 +110,3 @@ category_archive:
 tag_archive:
   type: liquid
   path: /addhoursandminutes/tags/
-
-theme: jekyll-theme-cayman

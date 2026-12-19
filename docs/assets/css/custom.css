@@ -1,0 +1,109 @@
+/* Additions to the theme "Minimal Mistakes", loaded by _includes/head/custom.html */
+
+/* Home page: the app, running in the browser */
+.app-in-browser {
+  width: 300px;
+}
+
+.app-in-browser iframe {
+  display: block;
+  width: 300px;
+  height: 450px;
+  margin: 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.app-in-browser figcaption {
+  margin-top: 1em;
+}
+
+/* Download page: store badges. All have the same width, next to the text of
+   their section or, on small screens, above it. */
+.download-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin-bottom: 1em;
+}
+
+.download-badges a {
+  width: 160px;
+}
+
+.download-badges img {
+  display: block;
+  width: 100%;
+}
+
+@media (min-width: 37.5em) {
+  .download-badges {
+    float: right;
+    flex-direction: column;
+    margin: 0.3em 0 1em 1.5em;
+  }
+}
+
+/* Language menu, at the right end of the header */
+.masthead__menu {
+  display: flex;
+  align-items: center;
+}
+
+.masthead__menu .greedy-nav {
+  flex: 1;
+  min-width: 0;
+}
+
+.language-menu {
+  position: relative;
+  flex: none;
+  margin-left: 0.7rem;
+}
+
+.language-menu summary {
+  padding: 0.3em 0;
+  color: #008080;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+
+.language-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-menu ul {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 21;
+  margin: 0.5em 0 0;
+  padding: 0.3em 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.language-menu li {
+  margin: 0;
+}
+
+.language-menu ul a {
+  display: block;
+  padding: 0.4em 1.2em;
+  color: #008080;
+  text-decoration: none;
+}
+
+.language-menu ul a:hover {
+  background: #e0f0f0;
+}
+
+.language-menu ul a[aria-current] {
+  color: inherit;
+  font-weight: bold;
+}

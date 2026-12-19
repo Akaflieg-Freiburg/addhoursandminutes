@@ -1,0 +1,21 @@
+# Languages of the web site, with the name of the app as used in the stores. The pages in a language other than English are found
+# under an address that begins with the code, such as /de/ or /de/download/. Their
+# files are _pages/home/<code>.markdown and _pages/<code>/*.markdown.
+- code: en
+  name: "English"
+  app: "Add Times"
+- code: de
+  name: "Deutsch"
+  app: "Rechnen mit Zeiten"
+- code: es
+  name: "Español"
+  app: "Cálculo con tiempos"
+- code: fr
+  name: "Français"
+  app: "Calculer avec des temps"
+- code: it
+  name: "Italiano"
+  app: "Calcolo con i tempi"
+- code: pl
+  name: "Polski"
+  app: "Dodaj czasy"

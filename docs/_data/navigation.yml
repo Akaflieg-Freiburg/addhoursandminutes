@@ -1,6 +1,11 @@
-
+# Links in the header and in the footer of every page, with titles in all
+# languages. The language code is added to the address automatically.
 main:
-  - title: "Download"
-    url: /download
-  - title: "Acknowledgements"
-    url: /acknowledgements
+  - url: /download/
+    title: {en: "Download", de: "Download", es: "Descarga", fr: "Téléchargement", it: "Download", pl: "Pobieranie"}
+
+footer:
+  - url: /privacy/
+    title: {en: "Privacy Policies", de: "Datenschutz", es: "Política de privacidad", fr: "Politique de confidentialité", it: "Norme sulla privacy", pl: "Polityka prywatności"}
+  - url: /contact/
+    title: {en: "Contact", de: "Kontakt", es: "Contacto", fr: "Contact", it: "Contatti", pl: "Kontakt"}
